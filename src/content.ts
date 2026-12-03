@@ -190,10 +190,10 @@ export async function generatePost(plan: Plan, type: PostType, history: HistoryE
 }
 
 /** Final Facebook message: caption + tracked link + hashtags. */
-export function trackedUrl(post: Post, date: string, type: PostType, source: 'facebook' | 'pinterest'): string {
+export function trackedUrl(post: Post, date: string, type: PostType, source: 'facebook' | 'pinterest' | 'instagram', medium = 'social'): string {
   const url = new URL(post.link || config.siteUrl);
   url.searchParams.set('utm_source', source);
-  url.searchParams.set('utm_medium', 'social');
+  url.searchParams.set('utm_medium', medium);
   url.searchParams.set('utm_campaign', `autopost_${post.pillar}`);
   url.searchParams.set('utm_content', `${type}_${post.format}_${date}`);
   return url.toString();
@@ -226,3 +226,9 @@ const MOCK = {
   pinDescription: 'IST to EST made simple: in winter India is 10 hours 30 minutes ahead of US Eastern Time, and 9 hours 30 minutes in summer (EDT). Save these quick conversions for India–US meetings. Convert IST to EST instantly at word-timezone.com. #ISTtoEST #TimeZone',
   imagePrompt: 'Minimal 3D illustration of two clocks over a globe showing India and the USA, blue and teal gradient, soft lighting',
 };
+
+/** Text for the link comment under each Facebook / Instagram post. */
+export function linkComment(post: Post, date: string, type: PostType, source: 'facebook' | 'instagram'): string {
+  const url = source === 'instagram' ? (post.link || config.siteUrl).replace(/^https?:\/\//, '') : trackedUrl(post, date, type, source, 'social_comment');
+  return `🌐 Try it free: ${url}\n⏰ World clock, time zone converter & meeting planner by ${config.brandName}`;
+}

@@ -107,3 +107,17 @@ export async function postReel(igId: string, mp4: Buffer, caption: string) {
   await waitReady(c.id, 6);
   return publish(igId, c.id);
 }
+
+/** Adds a comment under an Instagram post/reel (needs instagram_manage_comments). Links in Instagram comments are not clickable. */
+export async function comment(mediaId: string, message: string): Promise<string> {
+  let last: Error | undefined;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const json = await parse(await fetch(graph(`${mediaId}/comments`), {
+        method: 'POST', body: new URLSearchParams({ message, access_token: token() }),
+      }), 'comment');
+      return String(json.id);
+    } catch (e) { last = e as Error; await sleep(20_000); }
+  }
+  throw new Error(`${last?.message}${/comment/i.test(last?.message ?? '') && /permission/i.test(last?.message ?? '') ? ' — add instagram_manage_comments to the Page token' : ''}`);
+}

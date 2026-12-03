@@ -79,3 +79,23 @@ export async function postReel(mp4: Buffer, description: string): Promise<string
   console.warn(`Reel ${videoId} still processing after 4 min; Facebook will publish it when ready.`);
   return videoId;
 }
+
+/**
+ * Adds a comment under a Page post / photo / reel (e.g. the website link).
+ * Needs pages_manage_engagement on the Page token. Retries a few times because a fresh reel may still be processing.
+ */
+export async function commentOn(objectId: string, message: string): Promise<string> {
+  let last: Error | undefined;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const json = await parse(await fetch(graph(`${objectId}/comments`), {
+        method: 'POST', body: new URLSearchParams({ message, access_token: required('FB_PAGE_ACCESS_TOKEN') }),
+      }), 'comment');
+      return String(json.id);
+    } catch (e) {
+      last = e as Error;
+      await new Promise(r => setTimeout(r, 20_000));
+    }
+  }
+  throw new Error(`${last?.message}${/permission|\(code (10|200)/i.test(last?.message ?? '') ? ' — add pages_manage_engagement to the Page token' : ''}`);
+}

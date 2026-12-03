@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { config } from './config.js';
-import { buildIgCaption, buildMessage, generatePost, planContent, trackedUrl, type PostType } from './content.js';
+import { buildIgCaption, buildMessage, generatePost, linkComment, planContent, trackedUrl, type PostType } from './content.js';
 import { renderImage, renderPinImage } from './image.js';
 import { authorizeUrl, exchangeAuthCode, hasAppCredentials, pinterestConfigured, pinterestEnv, publishPin, redirectUri, type PinResult } from './pinterest.js';
 import { renderReel, renderReelStill } from './reel.js';
-import { lastPhotoId, postPhoto, postReel } from './facebook.js';
+import { commentOn, lastPhotoId, postPhoto, postReel } from './facebook.js';
 import * as ig from './instagram.js';
 import { loadHistory, saveHistory, type HistoryEntry } from './history.js';
 
@@ -112,6 +112,14 @@ async function main() {
     url = type === 'reel' ? `https://www.facebook.com/reel/${postId}` : `https://www.facebook.com/${postId}`;
     console.log(`Posted ${type} to Facebook: ${url}`);
     annotate('notice', 'Published to Facebook', `${url}\n\n${summary}`);
+    if (process.env.LINK_COMMENT !== 'false') {
+      try {
+        await commentOn(postId, linkComment(post, date, type, 'facebook'));
+        console.log('Added website link comment on Facebook');
+      } catch (e) {
+        annotate('warning', 'Facebook link comment failed (post is live)', (e as Error).message);
+      }
+    }
   }
 
   // Pinterest never fails the run: Facebook is already live at this point
@@ -142,6 +150,14 @@ async function main() {
         : await ig.postImage(igAcct.id, toFacebook && lastPhotoId ? await ig.fbPhotoUrl(lastPhotoId) : await ig.unpublishedPhotoUrl(media), caption);
       console.log(`Posted ${type} to Instagram: ${igPost.url}`);
       annotate('notice', 'Published to Instagram', igPost.url);
+      if (process.env.LINK_COMMENT !== 'false') {
+        try {
+          await ig.comment(igPost.id, linkComment(post, date, type, 'instagram'));
+          console.log('Added website link comment on Instagram');
+        } catch (e) {
+          annotate('warning', 'Instagram link comment failed (post is live)', (e as Error).message);
+        }
+      }
     } catch (e) {
       igError = (e as Error).message;
       console.error(`Instagram failed: ${igError}`);
