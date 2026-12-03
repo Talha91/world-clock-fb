@@ -69,5 +69,22 @@
       "id": "18066005306796943",
       "url": "https://www.instagram.com/reel/DgckAk5u_zQ/"
     }
+  },
+  {
+    "date": "2026-12-03",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "dst",
+    "format": "educational-tip",
+    "topic": "Spring 2027 daylight saving time changes for US, UK, Europe, and Australia",
+    "headline": "Upcoming Clock Changes",
+    "postId": "102084041184608_1181406654235144",
+    "url": "https://www.facebook.com/102084041184608_1181406654235144",
+    "keywords": [
+      "dst dates",
+      "daylight saving time 2026",
+      "when does daylight saving time end"
+    ],
+    "instagramError": "Instagram publish 400: Media ID is not available (code 9007, subcode 2207027)"
   }
 ]
