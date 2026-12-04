@@ -86,5 +86,20 @@
       "when does daylight saving time end"
     ],
     "instagramError": "Instagram publish 400: Media ID is not available (code 9007, subcode 2207027)"
+  },
+  {
+    "date": "2026-12-04",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "fun-facts",
+    "format": "tool-demo",
+    "topic": "Tracking real-time daylight and darkness across global cities with the live world map",
+    "headline": "Where Is It Daytime Right Now?",
+    "postId": "1723916629390166",
+    "url": "https://www.facebook.com/reel/1723916629390166",
+    "instagram": {
+      "id": "18005088864040395",
+      "url": "https://www.instagram.com/reel/Dgiu3jIxLIN/"
+    }
   }
 ]
