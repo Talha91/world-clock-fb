@@ -226,5 +226,20 @@
       "id": "18606455755067761",
       "url": "https://www.instagram.com/p/Dg1uUnDIf_P/"
     }
+  },
+  {
+    "date": "2026-12-13",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "remote-work",
+    "format": "educational-tip",
+    "topic": "Embedding a live world clock widget on client-facing pages to prevent out-of-hours messages",
+    "headline": "Stop getting 3 AM client pings",
+    "postId": "1577344870893370",
+    "url": "https://www.facebook.com/reel/1577344870893370",
+    "instagram": {
+      "id": "18000622200024846",
+      "url": "https://www.instagram.com/reel/Dg4JTcLNP76/"
+    }
   }
 ]
