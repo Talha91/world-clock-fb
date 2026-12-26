@@ -456,5 +456,20 @@
       "id": "18113463659247710",
       "url": "https://www.instagram.com/reel/DhYkjYxBhWP/"
     }
+  },
+  {
+    "date": "2026-12-26",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "remote-work",
+    "format": "myth-vs-fact",
+    "topic": "Debunking the myth that distributed teams need constant live overlap to be productive",
+    "headline": "Myth vs Fact: Global Team Overlap",
+    "postId": "102084041184608_1205931548449321",
+    "url": "https://www.facebook.com/102084041184608_1205931548449321",
+    "instagram": {
+      "id": "18025075919736752",
+      "url": "https://www.instagram.com/p/DhbCV8Gj4Y3/"
+    }
   }
 ]
