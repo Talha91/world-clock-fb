@@ -511,5 +511,25 @@
       "id": "18214461109373180",
       "url": "https://www.instagram.com/p/Dhgt2AbjXqX/"
     }
+  },
+  {
+    "date": "2026-12-29",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "time-difference",
+    "format": "step-by-step",
+    "topic": "3 steps to decode any UTC offset to calculate global time differences instantly",
+    "headline": "How to Decode Any UTC Offset",
+    "postId": "1853852542585868",
+    "url": "https://www.facebook.com/reel/1853852542585868",
+    "keywords": [
+      "time difference calculator",
+      "time zone converter",
+      "world clock"
+    ],
+    "instagram": {
+      "id": "18025620620731053",
+      "url": "https://www.instagram.com/reel/DhjA86HOQba/"
+    }
   }
 ]
