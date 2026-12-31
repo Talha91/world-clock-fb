@@ -1,6 +1,6 @@
 # WordTimezone Social Agent (Facebook + Instagram + Pinterest)
 
-Posts to the WordTimezone Facebook Page once a day: an AI-written time-zone tip with a UTM-tracked link to word-timezone.com. Days alternate between a branded 1080×1080 image post and a 20-second animated 1080×1920 Reel (hook → 3 points → CTA). Same engine as the RapidTagsAI agent.
+Posts to the [WordTimezone](https://word-timezone.com/) Facebook Page once a day: an AI-written time-zone tip with a UTM-tracked link to word-timezone.com. Days alternate between a branded 1080×1080 image post and a 20-second animated 1080×1920 Reel (hook → 3 points → CTA). Same engine as the RapidTagsAI agent.
 
 ```
 GitHub Actions (cron) → weekday category + format → live time facts (+ holiday research) → LLM writes post (JSON)
